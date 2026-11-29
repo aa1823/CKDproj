@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ckd_anova",
+  "source_file": "CKD_EHR_ANOVA.sas",
+  "source_blob_sha": "2fe3c175311c655f0f5e9a7e3834c40431e80ad1",
+  "source_commit": "5d26452bc4b5e98289b6ed06a1c310d05e8cec5c",
+  "notes": "Two-way GLM ANOVA of baseline creatinine by Sex and BP category; PROC IMPORT of the local CSV replaced by 60 inline sample rows in autoexec.sas; script.sas is the original from PROC CONTENTS onward minus a stray trailing 'x4' token."
+}
