@@ -1,0 +1,225 @@
+                                                   The Jenner System               09:58 Sunday, November 29, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CKD               Observations          60
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              11/29/2026 09:58:49    Deleted Observations  0
+                          Last Modified        11/29/2026 09:58:49    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_6f2ba4c49d3e415ba6451f0752ee554e/work/29dd2f8b-2a93-40a5-a0fc-e9c8d26081b3/ckd.parquet
+ Inode Number       908739
+ Access Permission  rw-r--r--
+ File Size (bytes)  3219
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         4    CreatinineBaseline    Num       8
+                                         2    dBPBaseline           Num       8
+                                         1    sBPBaseline           Num       8
+                                         3    Sex                   Num       8
+
+                                                   The Jenner System               09:58 Sunday, November 29, 2026     2
+
+                        s             d               Creatinine
+            Obs    BPBaseline    BPBaseline    Sex     Baseline                                           BP
+
+              1        123            75        0         85.3                                      Elevated
+              2        132            84        1        106.2      High Blood Pressure (Hypertension STG 1)
+              3        131            86        0         89.1      High Blood Pressure (Hypertension STG 1)
+              4        122            73        1        115.0                                      Elevated
+              5        114            70        0        102.4                                        Normal
+              6        106            71        1        115.6                                        Normal
+              7        137            82        0         91.7      High Blood Pressure (Hypertension STG 1)
+              8        183           124        1        109.4                           Hypertensive Crisis
+              9        123            76        0         95.6                                      Elevated
+             10        183           122        1        117.0                           Hypertensive Crisis
+             11        134            84        0        103.5      High Blood Pressure (Hypertension STG 1)
+             12        131            86        1        120.9      High Blood Pressure (Hypertension STG 1)
+             13        113            72        0         67.6                                        Normal
+             14        128            74        1        105.9                                      Elevated
+             15        124            78        0         96.9                                      Elevated
+             16        110            71        1        128.9                                        Normal
+             17        126            77        0         72.4                                      Elevated
+             18        107            71        1        115.2                                        Normal
+             19        123            78        0         72.7                                      Elevated
+             20        121            77        1        133.4                                      Elevated
+             21        114            71        0         93.4                                        Normal
+             22        126            76        1         88.5                                      Elevated
+             23        128            72        0        103.5                                      Elevated
+             24        122            72        1         85.6                                      Elevated
+             25        150            97        0         72.0      High Blood Pressure (Hypertension STG 2)
+             26        125            77        1        101.5                                      Elevated
+             27        126            72        0         98.5                                      Elevated
+             28        132            85        1        105.9      High Blood Pressure (Hypertension STG 1)
+             29        109            73        0         83.4                                        Normal
+             30        127            78        1        129.1                                      Elevated
+             31        122            73        0         73.6                                      Elevated
+             32        112            73        1        114.8                                        Normal
+             33        135            87        0         78.3      High Blood Pressure (Hypertension STG 1)
+             34        124            73        1        115.7                                      Elevated
+             35        108            68        0         89.0                                        Normal
+             36        123            74        1        118.7                                      Elevated
+             37        121            73        0         77.9                                      Elevated
+             38        136            83        1        115.6      High Blood Pressure (Hypertension STG 1)
+             39        154            96        0         76.9      High Blood Pressure (Hypertension STG 2)
+             40        129            75        1         93.7                                      Elevated
+             41        127            75        0        101.5                                      Elevated
+             42        109            67        1        120.3                                        Normal
+             43        113            68        0        100.5                                        Normal
+             44        106            71        1        120.4                                        Normal
+             45        114            67        0        103.7                                        Normal
+             46        109            71        1        104.8                                        Normal
+             47        123            77        0         87.8                                      Elevated
+             48        128            72        1        121.1                                      Elevated
+             49        113            70        0         77.7                                        Normal
+             50        107            72        1        111.3                                        Normal
+             51        125            75        0         91.4                                      Elevated
+             52        109            71        1        103.7                                        Normal
+             53        123            77        0         85.3                                      Elevated
+             54        135            87        1        109.2      High Blood Pressure (Hypertension STG 1)
+             55        182           127        0         96.2                           Hypertensive Crisis
+             56        111            73        1         98.0                                        Normal
+             57        114            71        0         89.9                                        Normal
+             58        109            73        1         99.4                                        Normal
+             59        112            72        0         90.6                                        Normal
+             60        126            77        1        102.4                                      Elevated
+
+                                             This is the Fixed Effect model        09:58 Sunday, November 29, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information                                                 
+
+Class       Levels  Values                                                                                              
+--------  --------  ----------------------------------------------------------------------------------------------------
+Sex              2  0 1                                                                                                 
+BP               5  Elevated High Blood Pressure (Hypertension STG 1) High Blood Pressure (Hypertension STG 2)          
+                    Hypertensive Crisis Normal                                                                          
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                         Dependent Variable: CreatinineBaseline                  
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   5      8219.32487   1643.86497     13.14    <.0001
+                       Error                  54      6755.90097    125.10928                    
+                       Corrected Total        59     14975.22583                                 
+
+                                 R-Square  Coeff Var  Root MSE  CreatinineBaseline Mean
+                                 --------  ---------  --------  -----------------------
+                                 0.548861   11.23109  11.18523                 99.59167
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Sex              1  7681.753500  7681.753500     61.40    <.0001
+                            BP               4   537.571367   134.392842      1.07    0.3784
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Sex              1  6574.282129  6574.282129     52.55    <.0001
+                            BP               4   537.571367   134.392842      1.07    0.3784
+
+                                                  Parameter Estimates                                      
+
+             Parameter                                         Estimate  Standard Error   t Value  Pr > |t|
+             -------------------------------------------  -------------  --------------  --------  --------
+             Intercept                                    111.6435743 B      2.81641842     39.64    <.0001
+             Sex 0                                        -21.3915061 B      2.95095068     -7.25    <.0001
+             Sex 1                                          0.0000000 B               .         .         .
+             BP Elevated                                   -2.3999912 B      3.31340746     -0.72    0.4720
+             BP High Blood Pressure (Hypertension STG 1)    0.1304284 B      4.45728522      0.03    0.9768
+             BP High Blood Pressure (Hypertension STG 2)  -15.8020682 B      8.42030422     -1.88    0.0660
+             BP Hypertensive Crisis                         3.0202610 B      6.91653046      0.44    0.6641
+             BP Normal                                      0.0000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                             This is the Fixed Effect model        09:58 Sunday, November 29, 2026     4
+
+                                                   The GLM Procedure
+                                                Class Level Information                                                 
+
+Class       Levels  Values                                                                                              
+--------  --------  ----------------------------------------------------------------------------------------------------
+Sex              2  0 1                                                                                                 
+BP               5  Elevated High Blood Pressure (Hypertension STG 1) High Blood Pressure (Hypertension STG 2)          
+                    Hypertensive Crisis Normal                                                                          
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                         Dependent Variable: CreatinineBaseline                  
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   8      8236.27764   1029.53470      7.79    <.0001
+                       Error                  51      6738.94820    132.13624                    
+                       Corrected Total        59     14975.22583                                 
+
+                                 R-Square  Coeff Var  Root MSE  CreatinineBaseline Mean
+                                 --------  ---------  --------  -----------------------
+                                 0.549994   11.54218  11.49505                 99.59167
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Sex              1  7681.753500  7681.753500     58.14    <.0001
+                            BP               4   537.571367   134.392842      1.02    0.4074
+                            Sex*BP           3    16.952769     5.650923      0.04    0.9881
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Sex              1  2884.071842  2884.071842     21.83    <.0001
+                            BP               4   546.936108   136.734027      1.03    0.3984
+                            Sex*BP           3    16.952769     5.650923      0.04    0.9881
+
+                                                 Least Squares Means               
+                                   Adjustment for Multiple Comparisons: Tukey-Kramer
+
+                                                                 H0:LSMean1=LSMean2
+                                             CreatinineBaseline                    
+                                   Sex                   LSMEAN            Pr > |t|
+                                   --------  ------------------  ------------------
+                                   0                 87.7993846                    
+                                   1                    Non-est                    
+
+                                                  Least Squares Means                          
+                                   Adjustment for Multiple Comparisons: Tukey-Kramer           
+
+                                                                   CreatinineBaseline    LSMEAN
+                         BP                                                    LSMEAN    Number
+                         ----------------------------------------  ------------------  --------
+                         Elevated                                          98.5467949         1
+                         High Blood Pressure (Hypertension STG 1)         101.1050000         2
+                         High Blood Pressure (Hypertension STG 2)             Non-est         3
+                         Hypertensive Crisis                              104.7000000         4
+                         Normal                                           100.9281818         5
+
+                                           Least Squares Means for effect BP             
+                                          Pr > |t| for H0: LSMean(i)=LSMean(j)           
+                                                          
+                                         Dependent Variable: CreatinineBaseline          
+
+                               i/j              1         2         3         4         5
+                               --------  --------  --------  --------  --------  --------
+                               1                     0.9789              0.9198    0.9557
+                               2           0.9789                        0.9914    1.0000
+                               3                                                         
+                               4           0.9198    0.9914                        0.9865
+                               5           0.9557    1.0000              0.9865          
+

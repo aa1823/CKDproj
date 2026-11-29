@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-29T09:59:00Z",
+  "_captured_run_id": "r_6f2ba4c49d3e415ba6451f0752ee554e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CKD has 60 observations and 4 variables.",
+    "NOTE: The data set WORK.CKD2 has 60 observations and 5 variables.",
+    "NOTE: PROC GLM data=WORK.CKD2",
+    "NOTE: PROC PRINT completed: 60 observations printed, 5 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

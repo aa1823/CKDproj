@@ -1,0 +1,106 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample rows standing in for ChronicKidneyDisease_EHRs_from_AbuDhabi.csv */
+4          data ckd;
+5            input sBPBaseline dBPBaseline Sex CreatinineBaseline;
+6            datalines;
+67         ;
+68         run;
+NOTE: DATA WORK.CKD
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.CKD has 60 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70         PROC CONTENTS DATA=ckd; RUN;
+NOTE: PROC CONTENTS data=WORK.CKD
+
+71
+72         proc format ;
+73         	value BP
+74         	1 = "Normal"
+75         	2 = "Elevated"
+76         	3 = "High Blood Pressure (Hypertension STG 1)"
+77         	4 = "High Blood Pressure (Hypertension STG 2)"
+78         	5 = "Hypertensive Crisis"  ;
+79
+80         	VALUE CKD
+81         	0 = "No"
+82         	1 = "Yes" ;
+83
+84         	VALUE Sex
+85         	0 = "Female"
+86         	1 = "Male" ;
+87
+88         RUN;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT BP defined (5 ranges).
+NOTE: FORMAT CKD defined (2 ranges).
+NOTE: FORMAT Sex defined (2 ranges).
+89
+90
+91         	data ckd2 ;
+92         		set ckd ;
+93         		format BP BP.;
+94         		*format Sex Sex.;
+95         		*format CKD CKD. ;
+96         		IF (sBPBaseline < 120) AND (dBPBaseline < 80) THEN BP = 1;
+97         		IF (120 =< sBPBaseline <= 129) AND (dBPBaseline < 80) THEN BP = 2;
+98         		IF (130 <= sBPBaseline <= 139) OR (80 <= dBPBaseline <= 89) THEN BP = 3;
+99         		IF (sBPBaseline => 140) OR (dBPBaseline => 90) THEN BP = 4;
+100        		IF (sBPBaseline > 180) OR (dBPBaseline > 120) THEN BP = 5;
+101        		run;
+NOTE: DATA WORK.CKD2
+
+
+NOTE: There were 60 observations read from the data set WORK.CKD.
+NOTE: The data set WORK.CKD2 has 60 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102
+103        	proc print data=ckd2;
+104        		run;
+NOTE: PROC PRINT data=WORK.CKD2
+
+NOTE: PROC PRINT completed: 60 observations printed, 5 variables
+105
+106
+107
+108        	proc glm data=ckd2;
+109        		title "This is the Fixed Effect model";
+110        		class Sex BP;
+111        		model CreatinineBaseline=Sex BP/solution;
+112        		*random temp temp*model / test;
+113        		run;
+114        	quit;
+NOTE: PROC GLM data=WORK.CKD2
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+115
+116        	proc glm data=ckd2;
+117            class Sex BP;
+118            model CreatinineBaseline = Sex BP Sex*BP;
+119            lsmeans Sex BP / pdiff adjust=tukey;
+120        run;
+121        quit;
+NOTE: PROC GLM data=WORK.CKD2
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+122
+123
+124
+125
+NOTE: ODS plot written: ./ods_output/glm_intplot.svg
+NOTE: ODS plot written: ./ods_output/glm_intplot1.svg
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_Sex.svg
+NOTE: No image was produced for the ODS plot glm_lsmeans_diffplot_Sex.
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_BP.svg
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_diffplot_BP.svg
